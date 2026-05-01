@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CSSGrid — Grid Layout Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="app">
+    <h1 class="title">🔲 CSS<span class="accent">Grid</span></h1>
+    <div class="controls">
+        <div class="ctrl"><label>Columns</label><input type="number" id="cols" class="input" value="3" min="1" max="12" onchange="update()"></div>
+        <div class="ctrl"><label>Rows</label><input type="number" id="rows" class="input" value="3" min="1" max="12" onchange="update()"></div>
+        <div class="ctrl"><label>Gap (px)</label><input type="number" id="gap" class="input" value="12" min="0" max="50" onchange="update()"></div>
+        <div class="ctrl"><label>Col Size</label><select id="col-size" class="input" onchange="update()"><option value="1fr">1fr</option><option value="auto">auto</option><option value="minmax(100px,1fr)">minmax</option></select></div>
+        <div class="ctrl"><label>Row Size</label><select id="row-size" class="input" onchange="update()"><option value="1fr">1fr</option><option value="auto">auto</option><option value="100px">100px</option></select></div>
+        <div class="ctrl"><label>Items</label><input type="number" id="items" class="input" value="6" min="1" max="24" onchange="update()"></div>
+    </div>
+    <div class="preview-container"><div class="grid-preview" id="grid-preview"></div></div>
+    <div class="code-section">
+        <div class="code-header"><span>Generated CSS</span><button class="btn btn-sm" onclick="copyCode()">📋 Copy</button></div>
+        <pre class="code" id="code-output"></pre>
+    </div>
+</div>
+<script src="app.js"></script>
+</body></html>
